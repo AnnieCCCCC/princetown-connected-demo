@@ -13,6 +13,14 @@ const navigation = [
   { label: 'Prison Story', href: '#prison-story' },
 ]
 
+const footerLinks = [
+  { label: 'About the Strategy', href: '#why' },
+  { label: 'Trail Explorer', href: '#trail' },
+  { label: 'Plan Your Visit', href: '#plan' },
+  { label: 'Accessibility', href: '#plan' },
+  { label: 'Prototype Notes', href: '#top' },
+]
+
 const themeCards = [
   {
     title: 'Prison Heritage',
@@ -1248,15 +1256,16 @@ function App() {
             <p className="mt-4 text-xs uppercase tracking-[0.26em] text-olive-soft">
               Prototype for academic strategy project. Content and functions shown for illustrative purposes.
             </p>
+            <p className="mt-3 text-sm text-ink-soft">
+              Concept prototype by Zian Chen.
+            </p>
           </div>
           <div className="flex flex-wrap items-start content-start self-start gap-3 lg:justify-end">
-            {['About the Strategy', 'Trail Explorer', 'Plan Your Visit', 'Accessibility', 'Prototype Notes'].map(
-              (item) => (
-                <span key={item} className="chip bg-white/72">
-                  {item}
-                </span>
-              ),
-            )}
+            {footerLinks.map((item) => (
+              <a key={item.label} href={item.href} className="chip bg-white/72">
+                {item.label}
+              </a>
+            ))}
           </div>
         </div>
       </footer>
