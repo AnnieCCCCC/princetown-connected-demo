@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #f6f3ec;
+  --color-canvas-deep: #ece6da;
+  --color-ink: #1d241f;
+  --color-ink-soft: #4e5b53;
+  --color-olive: #506356;
+  --color-olive-soft: #738074;
+  --color-moss: #6e8473;
+  --color-stone: #c9c0b3;
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.78), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 22%),
+    linear-gradient(135deg, rgba(120, 135, 114, 0.06), transparent 35%),
+    #f6f3ec;
+  color: #1d241f;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(80, 99, 86, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 99, 86, 0.03) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 82%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+#root {
+  isolation: isolate;
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto max-w-7xl px-6 py-18 lg:px-8 lg:py-24;
+    scroll-margin-top: 7rem;
+  }
+
+  .panel {
+    @apply rounded-[2rem] border border-white/55 bg-[rgba(250,248,243,0.72)] shadow-[0_24px_60px_rgba(24,33,27,0.08)] backdrop-blur;
+  }
+
+  .panel-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(24,33,27,0.12)];
+  }
+
+  .eyebrow {
+    @apply text-[0.72rem] font-semibold uppercase tracking-[0.32em] text-olive-soft;
+  }
+
+  .chip {
+    @apply inline-flex flex-none items-center self-start rounded-full border border-stone/55 bg-white/55 px-3 py-1.5 text-xs uppercase tracking-[0.2em] text-ink;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-full border border-olive bg-olive px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#445549];
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-stone/60 bg-white/60 px-6 py-3.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:border-olive/30 hover:bg-white;
+  }
+
+  .info-pill {
+    @apply rounded-[1.5rem] border border-white/60 bg-[rgba(255,255,255,0.52)] px-4 py-4 shadow-[0_12px_32px_rgba(22,30,24,0.08)] backdrop-blur;
+  }
+
+  .nav-link {
+    @apply text-sm text-ink-soft transition hover:text-ink;
+  }
+
+  .hero-card-grid {
+    @apply grid gap-4 lg:grid-cols-[1.1fr_0.9fr];
+  }
+
+  .atmospheric-card {
+    background:
+      linear-gradient(180deg, rgba(16, 24, 20, 0.08), rgba(16, 24, 20, 0.36)),
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.22), transparent 30%),
+      linear-gradient(135deg, rgba(74, 91, 79, 0.92), rgba(24, 31, 27, 0.96));
+  }
+
+  .hero-mist {
+    background:
+      radial-gradient(circle at 18% 30%, rgba(162, 182, 159, 0.32), transparent 24%),
+      radial-gradient(circle at 78% 22%, rgba(199, 192, 179, 0.28), transparent 30%),
+      linear-gradient(180deg, rgba(238, 233, 224, 0.65), transparent 45%);
+  }
+
+  .route-card {
+    @apply rounded-[1.4rem] border border-stone/55 bg-white/62 p-4;
+  }
+
+  .route-card-label {
+    @apply text-[0.68rem] uppercase tracking-[0.26em] text-olive-soft;
+  }
+
+  .route-card strong {
+    @apply mt-3 block text-base font-semibold text-ink;
+  }
+
+  .trail-stage {
+    @apply relative min-h-[560px] overflow-hidden rounded-[2rem] border border-stone/55;
+    background:
+      radial-gradient(circle at 22% 15%, rgba(255, 255, 255, 0.8), transparent 18%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent 18%),
+      linear-gradient(135deg, rgba(221, 230, 208, 0.95), rgba(228, 220, 201, 0.95));
+  }
+
+  .trail-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 78%, rgba(100, 123, 107, 0.15), transparent 28%),
+      radial-gradient(circle at 82% 25%, rgba(58, 72, 64, 0.16), transparent 26%),
+      radial-gradient(circle at 56% 15%, rgba(199, 206, 236, 0.55), transparent 11%),
+      repeating-linear-gradient(
+        -12deg,
+        rgba(255, 255, 255, 0.34) 0,
+        rgba(255, 255, 255, 0.34) 2px,
+        transparent 2px,
+        transparent 26px
+      );
+    opacity: 0.9;
+  }
+
+  .prison-oval {
+    @apply absolute left-[38.5%] top-[6.5%] h-[19%] w-[35%] rounded-[999px] border-[3px] border-[#b39f8f]/90 bg-[rgba(193,204,236,0.28)];
+  }
+
+  .map-note {
+    @apply absolute left-[50%] top-4 z-10 -translate-x-1/2 rounded-full border border-white/55 bg-[rgba(255,255,255,0.74)] px-4 py-2 text-xs italic tracking-[0.02em] text-ink shadow-[0_10px_24px_rgba(15,24,19,0.08)] backdrop-blur;
+  }
+
+  .map-waternote {
+    @apply absolute left-[42%] top-[47%] z-10 text-sm italic text-ink;
+  }
+
+  .map-road-label {
+    @apply absolute z-10 text-[0.7rem] uppercase tracking-[0.18em] text-ink/80;
+  }
+
+  .map-utility {
+    @apply absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md border-2 border-white/80 px-2 py-1 text-[0.68rem] font-extrabold tracking-[0.1em] text-white shadow-[0_8px_18px_rgba(17,24,19,0.14)];
+  }
+
+  .map-utility.parking {
+    @apply bg-[#1976c9];
+  }
+
+  .map-utility.wc {
+    @apply rounded-full bg-[#1976c9];
+  }
+
+  .map-utility.bus {
+    @apply bg-[#2f2b2a] px-1.5 py-0.5 text-[0.58rem];
+  }
+
+  .trail-stop {
+    @apply absolute z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-[rgba(255,255,255,0.88)] text-sm font-semibold text-ink shadow-[0_10px_24px_rgba(16,24,20,0.12)] transition hover:scale-105 hover:bg-white;
+  }
+
+  .trail-stop span {
+    @apply flex h-8 w-8 items-center justify-center rounded-full border border-stone/55 bg-[rgba(241,237,229,0.94)];
+  }
+
+  .trail-stop-active {
+    @apply border-olive/40 bg-olive text-white;
+  }
+
+  .trail-stop-active span {
+    @apply border-white/15 bg-white/15 text-white;
+  }
+
+  .food-stop {
+    @apply absolute z-10 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-sm bg-[#f26f23] text-lg font-black text-[#1d241f] shadow-[0_8px_18px_rgba(16,24,20,0.16)] transition hover:scale-105;
+  }
+
+  .food-legend-row {
+    @apply flex items-center gap-3 rounded-[1rem] px-2 py-1.5 text-left text-sm text-ink;
+  }
+
+  .trail-detail-panel {
+    @apply rounded-[1.7rem] border border-white/55 bg-[rgba(250,248,243,0.72)] p-5 shadow-[0_18px_40px_rgba(24,33,27,0.07)] backdrop-blur lg:p-6;
+  }
+
+  .phone-preview {
+    @apply mx-auto flex w-full max-w-[18rem] rounded-[2.4rem] border border-white/65 bg-[rgba(255,255,255,0.52)] p-3 shadow-[0_24px_50px_rgba(24,33,27,0.12)];
+  }
+
+  .phone-preview-screen {
+    @apply min-h-[28rem] w-full rounded-[1.9rem] border border-stone/55 bg-[linear-gradient(180deg,rgba(255,255,255,0.74),rgba(233,229,220,0.75))] px-5 py-6;
+  }
+
+  .voices-shell {
+    background:
+      radial-gradient(circle at top, rgba(255, 255, 255, 0.45), transparent 40%),
+      linear-gradient(180deg, rgba(232, 226, 216, 0.46), rgba(232, 226, 216, 0.18));
+    @apply rounded-[2.25rem] border border-white/45 p-3 shadow-[0_24px_64px_rgba(24,33,27,0.07)] lg:p-4;
+  }
+
+  .reflection-card {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(247, 243, 236, 0.92)),
+      radial-gradient(circle at top right, rgba(214, 204, 184, 0.26), transparent 30%);
+    @apply rounded-[1.8rem] border border-stone/55 p-5 shadow-[0_12px_34px_rgba(24,33,27,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(24,33,27,0.1)];
+  }
+
+  .mood-panel {
+    background:
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 22%),
+      linear-gradient(135deg, rgba(20, 27, 24, 0.95), rgba(39, 48, 42, 0.92));
+    @apply rounded-[2.4rem] border border-white/10 text-white shadow-[0_30px_80px_rgba(14,20,17,0.25)];
+  }
+
+  .modal-shell {
+    @apply fixed inset-0 z-[70] flex items-center justify-center p-4;
+  }
+
+  .modal-backdrop {
+    @apply absolute inset-0 bg-[rgba(18,24,21,0.48)] backdrop-blur-sm;
+  }
+
+  .modal-panel {
+    @apply relative z-10 max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-[2rem] border border-white/60 bg-[rgba(247,244,238,0.95)] p-6 shadow-[0_36px_90px_rgba(16,24,20,0.3)] lg:p-8;
+  }
+}
+
+@media (max-width: 1023px) {
+  .trail-stage {
+    min-height: 640px;
+  }
+}
