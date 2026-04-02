@@ -21,21 +21,29 @@ const prompts = [
 
 function SmartGuide({ activePrompt, setActivePrompt, open, setOpen }) {
   return (
-    <aside className="fixed bottom-5 right-5 z-50 w-[calc(100%-2rem)] max-w-sm">
+    <aside
+      className={`fixed bottom-5 right-5 z-50 ${
+        open ? 'w-[calc(100%-2rem)] max-w-sm' : 'w-auto max-w-[12rem]'
+      }`}
+    >
       <div className="overflow-hidden rounded-[1.75rem] border border-white/45 bg-[rgba(24,31,27,0.9)] text-white shadow-[0_24px_80px_rgba(13,21,16,0.35)] backdrop-blur xl:max-w-sm">
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="flex w-full items-center justify-between px-5 py-4 text-left"
+          className={`flex w-full items-center justify-between text-left ${
+            open ? 'px-5 py-4' : 'gap-3 px-4 py-3'
+          }`}
           aria-expanded={open}
         >
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-white/55">
               Smart Guide
             </p>
-            <p className="mt-1 text-sm text-white/80">
-              Ask a quick question to shape your visit.
-            </p>
+            {open ? (
+              <p className="mt-1 text-sm text-white/80">
+                Ask a quick question to shape your visit.
+              </p>
+            ) : null}
           </div>
           <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/75">
             {open ? 'Hide' : 'Open'}

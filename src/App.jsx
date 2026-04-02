@@ -429,7 +429,7 @@ function App() {
   const [reflections, setReflections] = useState(initialReflections)
   const [posted, setPosted] = useState(false)
   const [activePrisonLayer, setActivePrisonLayer] = useState(prisonLayers[0].id)
-  const [guideOpen, setGuideOpen] = useState(true)
+  const [guideOpen, setGuideOpen] = useState(false)
   const [guidePrompt, setGuidePrompt] = useState('oneDay')
   const [detailModal, setDetailModal] = useState(null)
 
@@ -731,11 +731,8 @@ function App() {
                     <h4 className="mt-4 font-display text-3xl text-ink">
                       {activeRoute.label}
                     </h4>
-                    <p className="mt-4 text-sm leading-7 text-ink-soft">
-                      {activeRoute.summary}
-                    </p>
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid gap-4 sm:grid-cols-3">
                     <div className="route-card">
                       <span className="route-card-label">Distance</span>
                       <strong>{activeRoute.route}</strong>
@@ -744,19 +741,9 @@ function App() {
                       <span className="route-card-label">Terrain</span>
                       <strong>{activeRoute.terrain}</strong>
                     </div>
-                    <div className="route-card sm:col-span-2">
+                    <div className="route-card sm:col-span-3">
                       <span className="route-card-label">Exposure warning</span>
                       <strong>{activeRoute.warning}</strong>
-                    </div>
-                    <div className="route-card sm:col-span-2">
-                      <span className="route-card-label">Highlights</span>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {activeRoute.highlights.map((item) => (
-                          <span key={item} className="chip bg-white/70">
-                            {item}
-                          </span>
-                        ))}
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -1034,7 +1021,7 @@ function App() {
             intro="Not every visitor remembers the same place in the same way. This space brings together reflections, impressions and small observations gathered through the journey - turning feedback into part of the story of Princetown."
           />
 
-          <div className="voices-shell mt-10 grid gap-6 xl:grid-cols-[1.08fr_0.92fr]">
+          <div className="voices-shell mt-10 grid gap-6 xl:grid-cols-[1.18fr_0.82fr]">
             <div className="panel min-h-full p-6 lg:p-8">
               <div className="flex flex-wrap gap-3">
                 {reflectionPrompts.map((prompt) => (
@@ -1078,63 +1065,41 @@ function App() {
               </div>
             </div>
 
-            <div className="grid gap-6">
-              <article className="panel p-6 lg:p-8">
-                <p className="eyebrow">Why this matters</p>
-                <h3 className="mt-4 font-display text-4xl text-ink">
-                  A warmer, more thoughtful kind of destination listening.
-                </h3>
-                <p className="mt-5 text-sm leading-7 text-ink-soft">
-                  The wall collects emotional insight, memorable details and
-                  place-based observations. That makes it useful both as a
-                  visitor engagement layer and as a soft source of destination
-                  insight for future interpretation.
+            <article className="panel self-start p-6 lg:p-8">
+              <p className="eyebrow">Add your reflection</p>
+              <h3 className="mt-4 font-display text-4xl text-ink">
+                A small, human post-visit layer.
+              </h3>
+              <div className="mt-5">
+                <span className="chip bg-white/75 normal-case tracking-[0.04em]">
+                  {selectedPrompt}
+                </span>
+              </div>
+              <label className="mt-5 block">
+                <span className="sr-only">Add your reflection</span>
+                <textarea
+                  value={reflectionText}
+                  onChange={(event) => setReflectionText(event.target.value)}
+                  rows="5"
+                  placeholder="What stayed with you after visiting Princetown?"
+                  className="min-h-36 w-full rounded-[1.6rem] border border-stone/60 bg-white/70 px-5 py-4 text-sm leading-7 text-ink shadow-inner outline-none transition placeholder:text-olive-soft/70 focus:border-olive/40 focus:ring-2 focus:ring-olive/10"
+                />
+              </label>
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={handlePostReflection}
+                  className="button-primary"
+                >
+                  Post Reflection
+                </button>
+              </div>
+              {posted ? (
+                <p className="mt-4 rounded-full border border-olive/25 bg-olive/10 px-4 py-3 text-sm text-olive">
+                  Your reflection has been added to the wall.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {['Memory', 'Atmosphere', 'Heritage', 'Village Life', 'What to Keep', 'What to Improve'].map(
-                    (label) => (
-                      <span key={label} className="chip">
-                        {label}
-                      </span>
-                    ),
-                  )}
-                </div>
-              </article>
-
-              <article className="panel p-6 lg:p-8">
-                <p className="eyebrow">Add your reflection</p>
-                <h3 className="mt-4 font-display text-4xl text-ink">
-                  A small, human post-visit layer.
-                </h3>
-                <label className="mt-6 block">
-                  <span className="sr-only">Add your reflection</span>
-                  <textarea
-                    value={reflectionText}
-                    onChange={(event) => setReflectionText(event.target.value)}
-                    rows="5"
-                    placeholder="What stayed with you after visiting Princetown?"
-                    className="min-h-40 w-full rounded-[1.6rem] border border-stone/60 bg-white/70 px-5 py-4 text-sm leading-7 text-ink shadow-inner outline-none transition placeholder:text-olive-soft/70 focus:border-olive/40 focus:ring-2 focus:ring-olive/10"
-                  />
-                </label>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-                  <p className="text-sm leading-7 text-ink-soft">
-                    Prompt in focus: <span className="font-medium text-ink">{selectedPrompt}</span>
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handlePostReflection}
-                    className="button-primary"
-                  >
-                    Post Reflection
-                  </button>
-                </div>
-                {posted ? (
-                  <p className="mt-4 rounded-full border border-olive/25 bg-olive/10 px-4 py-3 text-sm text-olive">
-                    Your reflection has been added to the wall.
-                  </p>
-                ) : null}
-              </article>
-            </div>
+              ) : null}
+            </article>
           </div>
         </Reveal>
 
